@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima App</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+    <link rel="preconnect" href="https://api.open-meteo.com">
+</head>
+<body>
+    
+    <main class="container">
+        <h1>🌥️ Pronóstico</h1>
+
+        <div id="history-container" class="history-box"></div>
+        
+        <div class="search-box">
+            <label for="city-input" class="sr-only">Nombre de la ciudad</label>
+            <input type="text" id="city-input" placeholder="Ciudad (ej. Bogotá)" autocomplete="off">
+            <button id="search-btn" type="button">Buscar</button>
+        </div>
+
+        <div id="result-container" aria-live="polite" aria-atomic="true"></div>
+
+        <div id="forecast-container" class="forecast-box hidden"></div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

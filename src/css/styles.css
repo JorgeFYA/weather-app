@@ -1,0 +1,252 @@
+/* --- Variables CSS para consistencia de tema --- */
+:root {
+    --primary-color: #3b82f6;     /* Azul moderno */
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #1f2937;
+    --text-secondary: #6b7280;
+    --error-color: #ef4444;
+    --radius: 12px;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh; /* Permite crecer si hay scroll */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    padding: 20px; /* Margen de seguridad para móviles */
+}
+
+/* --- Contenedor Principal --- */
+.container {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+/* --- Input y Botón --- */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    outline: 2px solid var(--primary-color); 
+    outline-offset: 2px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2563eb;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* --- Resultados y Tarjetas --- */
+.weather-card {
+    margin-top: 1rem;
+}
+
+.city-name {
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.country-name {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.temp {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--text-main);
+    display: block;
+}
+
+.desc {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+/* --- Estados de Error y Carga --- */
+.error-card {
+    color: var(--error-color);
+    background-color: #fee2e2;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+}
+
+.loader {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- Animación --- */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Feature: Fondos Dinámicos (Clases para el body) --- */
+body.bg-clear { background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%); } /* Soleado */
+body.bg-cloudy { background: linear-gradient(135deg, #757F9A 0%, #D7DDE8 100%); } /* Nublado */
+body.bg-rain { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); }   /* Lluvioso */
+body.bg-snow { background: linear-gradient(135deg, #E0EAFC 0%, #CFDEF3 100%); }   /* Nieve */
+
+/* --- Feature: Historial --- */
+.history-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.history-btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    transition: background 0.3s;
+}
+
+.history-btn:hover { background: rgba(255, 255, 255, 0.6); }
+
+.history-btn:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Feature: Pronóstico Extendido --- */
+.forecast-box {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 10px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 1rem;
+}
+
+.forecast-card {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 10px 5px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.forecast-desc {
+    margin: 5px 0;
+    font-size: 0.75rem; /* Letra más pequeña para que quepa */
+    line-height: 1.2;    /* Mejor espaciado si ocupa dos líneas */
+    color: var(--text-main);
+}
+
+.hidden { display: none; }
+
+@media (max-width: 360px) {
+    .container {
+        padding: 1.5rem; /* Reducir padding interno */
+        width: 100%;
+    }
+
+    .temp {
+        font-size: 2.5rem; /* Texto más pequeño */
+    }
+    
+    .search-box {
+        flex-direction: column; /* Apilar input y botón */
+    }
+    
+    button {
+        width: 100%; /* Botón ancho completo para facilitar el toque */
+        padding: 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    
+    .search-box {
+        /* Cambiamos la dirección para apilar los elementos verticalmente */
+        flex-direction: column;
+    }
+
+    .search-box button {
+        /* El botón ocupa todo el ancho disponible */
+        width: 100%;
+        
+        /* Aumentamos el área táctil para facilitar el toque (Accesibilidad) */
+        padding: 15px; 
+    }
+
+    /* Opcional: Aseguramos que el input también tenga buena altura */
+    .search-box input {
+        padding: 15px;
+    }
+}
